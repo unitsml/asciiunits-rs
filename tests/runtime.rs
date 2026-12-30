@@ -58,7 +58,11 @@ fn sealed_artifact_and_embedded_cases() {
 #[test]
 fn resource_abort_is_distinct_from_syntax_and_allows_reuse() {
     let parser = Parser::new().unwrap();
-    assert!(parser.parse(&format!("{}m", "m/".repeat(128))).is_ok());
+    // The regenerated artifact spends more parser scope per "m/" repeat
+    // than the previous one: 100 repeats still parse and 110 abort with
+    // RecursionLimit against parsanol's 1000-scope budget, so 64 is the
+    // in-budget sample and 256 the over-budget one.
+    assert!(parser.parse(&format!("{}m", "m/".repeat(64))).is_ok());
     let deep = format!("{}m", "m/".repeat(256));
     assert!(matches!(
         parser.parse_shape(&deep),

@@ -14,7 +14,7 @@ use sha2::{Digest, Sha256};
 
 pub const ARTIFACT: &str = include_str!("../artifacts/unitsml.json");
 pub const ARTIFACT_SHA256: &str =
-    "98e53c5fa31233725158a49af75361b0aacc4bf3292a8c09675995f85a0b7e4c";
+    "8058123be7345126512d21d148cee48d9c4765a05c051441e4603eb7cee11fab";
 const ENTRY: &str = "expression";
 
 #[derive(Debug, Serialize)]

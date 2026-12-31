@@ -83,19 +83,20 @@ fn resource_abort_is_distinct_from_syntax_and_allows_reuse() {
 }
 
 #[test]
-fn parses_iec_62720_units_added_by_the_unitsdb_v2_2_12_artifact() {
+fn parses_sp811_units_added_by_the_unitsdb_v2_2_13_artifact() {
     let parser = Parser::new().unwrap();
     for token in [
-        "mho",
-        "clo",
-        "dpt",
-        "Ly",
-        "octet",
-        "quad",
-        "cord",
-        "us_liquid_barrel",
-        "perm_0c",
-        "metre_water",
+        "faraday",
+        "ksi",
+        "rpm",
+        "cubic_mile",
+        "foot_poundal",
+        "kip_per_square_inch",
+        "ohm_centimeter",
+        "ohm_circular_mil_per_foot",
+        "perm_inch_0c",
+        "perm_inch_23c",
+        "us_survey_square_mile",
     ] {
         assert_eq!(
             parser.parse(token).unwrap(),
@@ -104,7 +105,7 @@ fn parses_iec_62720_units_added_by_the_unitsdb_v2_2_12_artifact() {
         );
     }
     assert!(matches!(
-        parser.parse_shape("perm_9c"),
+        parser.parse_shape("not_a_unit"),
         Err(Error::Syntax { .. })
     ));
 }

@@ -1,8 +1,8 @@
 {
   "repository": "unitsml/asciiunits-testsuite",
-  "commit": "b9d6b3e47dc05f76ffb75a6aaa8f1dd50a0b787a",
+  "commit": "fa5793e9d4bc4fad0ba4f51033bcb30ebb123e88",
   "path": "corpora/unitsml/corpus.json",
-  "sha256": "b575c09c2991ad51c00ab0a9283b4639e3532a3ce963d7f9aeb32ee92e3d216d",
-  "artifact_checksum": "sha256:b0285e504b050b6854b6f73ba598bb1d820c5914bf5cff9c800ddabb63aeafcb",
+  "sha256": "ae5af60b9d2472488492d43c57310c0eb927144ec754c6fc7b37ce4aeb14862c",
+  "artifact_checksum": "sha256:0c9e939cb83b15f44654c603e05f0faefb547d32bfd73f9151b46f8dabf80aaf",
   "checkout": "asciiunits-testsuite"
 }

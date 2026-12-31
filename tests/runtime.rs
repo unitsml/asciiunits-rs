@@ -81,3 +81,27 @@ fn resource_abort_is_distinct_from_syntax_and_allows_reuse() {
         serde_json::json!({"unitName":"m"})
     );
 }
+
+#[test]
+fn parses_iec_62720_units_added_by_the_unitsdb_v2_2_12_artifact() {
+    let parser = Parser::new().unwrap();
+    for token in [
+        "mho",
+        "clo",
+        "dpt",
+        "Ly",
+        "octet",
+        "quad",
+        "cord",
+        "us_liquid_barrel",
+        "perm_0c",
+        "metre_water",
+    ] {
+        assert_eq!(
+            parser.parse(token).unwrap(),
+            serde_json::json!({"unitName": token}),
+            "{token}"
+        );
+    }
+    assert!(matches!(parser.parse_shape("perm_9c"), Err(Error::Syntax { .. })));
+}

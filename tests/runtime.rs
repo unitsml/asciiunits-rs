@@ -103,5 +103,8 @@ fn parses_iec_62720_units_added_by_the_unitsdb_v2_2_12_artifact() {
             "{token}"
         );
     }
-    assert!(matches!(parser.parse_shape("perm_9c"), Err(Error::Syntax { .. })));
+    assert!(matches!(
+        parser.parse_shape("perm_9c"),
+        Err(Error::Syntax { .. })
+    ));
 }

@@ -11,6 +11,7 @@ use parsanol::{PargArtifact, PargError};
 use serde::Serialize;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
+use std::sync::OnceLock;
 
 pub const ARTIFACT: &str = include_str!("../artifacts/unitsml.json");
 pub const ARTIFACT_SHA256: &str =
@@ -96,30 +97,51 @@ impl From<PargError> for Error {
     }
 }
 
+fn sha256_hex(bytes: &[u8]) -> String {
+    Sha256::digest(bytes)
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
+}
+
+fn pinned_artifact() -> Result<&'static PargArtifact, Error> {
+    static PINNED: OnceLock<Result<PargArtifact, String>> = OnceLock::new();
+    PINNED
+        .get_or_init(|| {
+            if sha256_hex(ARTIFACT.as_bytes()) != ARTIFACT_SHA256 {
+                return Err("AsciiUnits artifact does not match the pinned bytes".into());
+            }
+            PargArtifact::from_json(ARTIFACT).map_err(|error| error.to_string())
+        })
+        .as_ref()
+        .map_err(|message| Error::Artifact {
+            message: message.clone(),
+        })
+}
+
 pub struct Parser {
-    artifact: PargArtifact,
+    artifact: &'static PargArtifact,
 }
 
 impl Parser {
+    /// Build a parser over the pinned, embedded AsciiUnits artifact.
+    ///
+    /// The verified artifact is decoded once per process and shared by every
+    /// parser; constructing a `Parser` afterwards only takes a reference.
     pub fn new() -> Result<Self, Error> {
-        Self::from_artifact(ARTIFACT)
+        Ok(Self {
+            artifact: pinned_artifact()?,
+        })
     }
 
     /// Accept only the pinned producer artifact, including its exact bytes.
     pub fn from_artifact(source: &str) -> Result<Self, Error> {
-        let actual: String = Sha256::digest(source.as_bytes())
-            .iter()
-            .map(|byte| format!("{byte:02x}"))
-            .collect();
-        if actual != ARTIFACT_SHA256 {
+        if sha256_hex(source.as_bytes()) != ARTIFACT_SHA256 {
             return Err(Error::Artifact {
                 message: "AsciiUnits artifact does not match the pinned bytes".into(),
             });
         }
-        let artifact = PargArtifact::from_json(source).map_err(|error| Error::Artifact {
-            message: error.to_string(),
-        })?;
-        Ok(Self { artifact })
+        Self::new()
     }
 
     pub fn parse_shape(&self, input: &str) -> Result<Value, Error> {

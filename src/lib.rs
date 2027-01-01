@@ -15,7 +15,7 @@ use std::sync::OnceLock;
 
 pub const ARTIFACT: &str = include_str!("../artifacts/unitsml.json");
 pub const ARTIFACT_SHA256: &str =
-    "f8492fc10cde058421497c03d755c0b429cfc2252f50f15aed8a4943d1ba1c37";
+    "f2aa6d198bb6a138b7c7ec62edae2e8eb60c382b0d4b920468227c9b71d9c730";
 const ENTRY: &str = "expression";
 
 #[derive(Debug, Serialize)]

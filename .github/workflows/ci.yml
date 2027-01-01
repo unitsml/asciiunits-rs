@@ -46,7 +46,7 @@ jobs:
         with:
           repository: unitsml/asciiunits-testsuite
           # Same commit as tests/corpus-pin.json; the test checks the bytes.
-          ref: 7df61315e51d0f4f81cba37d0a140751d43a8d90
+          ref: 8f71d69c61e558c1c34500a029a4d5c1ef33b904
           path: asciiunits-testsuite
           persist-credentials: false
       - name: Install Rust toolchain
@@ -75,7 +75,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: unitsml/asciiunits-testsuite
-          ref: 7df61315e51d0f4f81cba37d0a140751d43a8d90
+          ref: 8f71d69c61e558c1c34500a029a4d5c1ef33b904
           path: asciiunits-testsuite
           persist-credentials: false
       - name: Check out the Ruby model source

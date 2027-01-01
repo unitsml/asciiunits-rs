@@ -53,6 +53,11 @@ fn sealed_artifact_and_embedded_cases() {
         Parser::from_artifact(&format!("{ARTIFACT} ")),
         Err(Error::Artifact { .. })
     ));
+    let from_pinned = Parser::from_artifact(ARTIFACT).unwrap();
+    assert_eq!(
+        from_pinned.parse("kg*m/s^2").unwrap(),
+        parser.parse("kg*m/s^2").unwrap()
+    );
 }
 
 #[test]

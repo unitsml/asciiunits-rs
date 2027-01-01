@@ -1,6 +1,6 @@
 [package]
 name = "asciiunits"
-version = "0.1.5"
+version = "0.1.6"
 description = "Shared-PARG AsciiUnits raw parser for Rust"
 repository = "https://github.com/unitsml/asciiunits-rs"
 edition = "2021"

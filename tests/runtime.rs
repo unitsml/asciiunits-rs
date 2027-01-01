@@ -46,6 +46,18 @@ fn exact_source_raw_and_structural_models() {
 }
 
 #[test]
+fn restored_time_angle_compat_tokens_parse() {
+    let parser = Parser::new().unwrap();
+    for token in ["prime_min", "'_min", "dprime_s", "\"_s"] {
+        assert_eq!(
+            parser.parse(token).unwrap(),
+            serde_json::json!({"unitName": token}),
+            "{token}"
+        );
+    }
+}
+
+#[test]
 fn sealed_artifact_and_embedded_cases() {
     let parser = Parser::new().unwrap();
     assert!(parser.artifact_test_failures().is_empty());
